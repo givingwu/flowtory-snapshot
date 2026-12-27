@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "execution": "Execution",
+    "instructions": "Instructions",
+    "skillMdFileFrozenWhenPreviewed": "SKILL.md file · frozen when previewed",
+    "executableCommandApprovalRequired": "Executable command · approval required",
+    "mcpTool": "MCP tool",
+    "absoluteSkillMdPath": "Absolute SKILL.md path",
+    "commandJsonArgumentArray": "Command · JSON argument array",
+    "mcpServerId": "MCP server ID",
+    "toolName": "Tool name",
+    "toolArgumentsJsonObject": "Tool arguments · JSON object"
+  }
+}

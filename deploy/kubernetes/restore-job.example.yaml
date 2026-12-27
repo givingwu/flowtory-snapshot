@@ -1,0 +1,54 @@
+# Use a NEW empty data PVC. Stop Flowtory before applying. Set image and namespace.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: flowtory-restore
+  namespace: flowtory
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: restore
+          image: flowtory:local
+          command: [sh, -ec]
+          args:
+            - >-
+              test ! -e /data/state;
+              mkdir -m 700 /data/state;
+              tar -xzf /backups/flowtory.tar.gz -C /data/state
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: backups
+              mountPath: /backups
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: flowtory-data
+        - name: backups
+          persistentVolumeClaim:
+            claimName: flowtory-backups

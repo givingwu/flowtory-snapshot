@@ -1,0 +1,12 @@
+{
+  "timeline": "时间轴",
+  "declared": "⌁ 显示声明预算",
+  "step": "步骤",
+  "duration": "{{minutes}} 分 {{seconds}} 秒",
+  "seconds": "{{seconds}} 秒",
+  "attemptStatus": "{{seconds}} 秒 · {{status}}",
+  "detour": "绕行",
+  "detourRecord": "第 {{number}}／{{cap}} 次绕行 — {{reason}} · 重入步骤 {{step}}",
+  "detourCount": "{{count}} 次已记录绕行",
+  "detourMeta": "第 {{number}}／{{cap}} 次绕行"
+}

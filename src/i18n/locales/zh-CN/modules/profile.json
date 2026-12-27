@@ -1,0 +1,7 @@
+{
+  "localProfileNoCloudAuthentication": "本地资料 · 无云端认证",
+  "thisProfileStaysOnThisDeviceItRecordsThe": "此资料保存在当前设备上，用于记录本地操作者，不会创建外部账户。",
+  "name": "名称",
+  "emailOptional": "电子邮箱（可选）",
+  "saveLocalProfile": "保存本地资料"
+}

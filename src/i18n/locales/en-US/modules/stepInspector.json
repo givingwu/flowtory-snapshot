@@ -1,0 +1,17 @@
+{
+  "step": "STEP",
+  "agent": "Bot:",
+  "minCap": "min cap",
+  "calledInThisStep": "CALLED IN THIS STEP",
+  "noDetailedMcpSkillCallsWereRecordedForThis": "No detailed MCP / skill calls were recorded for this step. Contract declarations are not proof of calls.",
+  "input": "INPUT",
+  "output": "OUTPUT",
+  "evidenceRecordedPerCondition": "evidence: recorded per condition",
+  "evidenceAttachedHere": "EVIDENCE ATTACHED HERE",
+  "openFullTrace": "Open full trace",
+  "theSameInspectorOpensFromAWorkflowOrRun": "The same inspector opens from a workflow or run. Missing telemetry stays unknown.",
+  "noTools": "no tools",
+  "commandPassed": "command passed",
+  "commandFailed": "command failed",
+  "exitZero": "exit 0"
+}

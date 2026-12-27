@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: flowtory
+  labels:
+    app.kubernetes.io/part-of: flowtory
+    pod-security.kubernetes.io/enforce: restricted

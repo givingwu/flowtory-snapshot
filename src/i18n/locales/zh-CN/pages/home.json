@@ -1,0 +1,21 @@
+{
+  "overview": {
+    "actualRuns": "实际运行",
+    "historyNeverReRuns": "查看历史不会重新执行",
+    "projects": "项目",
+    "projectNote": "本地与远程代码仓库",
+    "workflowNote": "可复用的执行契约",
+    "agentNote": "工具、技能与能力边界",
+    "runNote": "执行与证据记录",
+    "noRecentRuns": "暂无运行记录，准备好后即可开始。",
+    "startRun": "开始运行",
+    "workflow": "工作流",
+    "chooseProject": "选择项目",
+    "repository": "代码仓库",
+    "continueToTask": "继续填写任务",
+    "howItWorks": "应用的工作方式",
+    "noPublishing": "不会自动推送、合并或部署。",
+    "approvalFirst": "更改状态的命令会等待你的审批。",
+    "evidenceFirst": "每项验收条件都需要证据才能通过。"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "removeServer": "Remove server ",
+  "discoverRealTools": "Discover real tools",
+  "readOnly": "read only",
+  "approvalRequired": "approval required",
+  "frozenPerRun": "frozen per run",
+  "enterValidJson": "Enter valid JSON",
+  "followTheStepInstructions": "Follow the step instructions"
+}

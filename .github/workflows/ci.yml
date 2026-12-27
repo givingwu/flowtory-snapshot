@@ -1,0 +1,74 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  commitlint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run commitlint -- --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  check:
+    runs-on: ubuntu-latest
+    # Full three-browser audits take 12–15 minutes before the independent regression suite.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:coverage
+      - run: npm run test:legacy
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - run: npx @e2e-dev/web install chromium --with-deps
+      - run: npm run test:regression
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-failure-evidence
+          path: |
+            test-results/
+            playwright-report/
+            .e2e/results/
+            .e2e/summary.md
+            .e2e/junit.xml
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-coverage
+          path: coverage/
+          retention-days: 7
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - uses: azure/setup-kubectl@v5
+      - run: npm run test:k8s
+      - run: node scripts/deployment.mts docker compose config --quiet
+      - run: ./scripts/build-image.sh --build-arg VCS_REF=${{ github.sha }} --tag flowtory:validation
+      - run: npm run test:docker
+      - run: FLOWTORY_TEST_DATA_DIR=/data/state FLOWTORY_TEST_AUTH_FILE=/data/state/operator-token npm run test:docker
+

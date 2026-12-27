@@ -1,0 +1,57 @@
+# Stop Flowtory and wait for its Pod to exit before applying. Set image and namespace.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: flowtory-backup
+  namespace: flowtory
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: backup
+          image: flowtory:local
+          command: [sh, -ec]
+          args:
+            - >-
+              umask 077;
+              test ! -e /backups/flowtory.tar.gz;
+              test ! -e /backups/flowtory.tar.gz.partial;
+              tar -C /data/state -czf /backups/flowtory.tar.gz.partial .;
+              tar -tzf /backups/flowtory.tar.gz.partial >/dev/null;
+              mv /backups/flowtory.tar.gz.partial /backups/flowtory.tar.gz
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: backups
+              mountPath: /backups
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: flowtory-data
+        - name: backups
+          persistentVolumeClaim:
+            claimName: flowtory-backups

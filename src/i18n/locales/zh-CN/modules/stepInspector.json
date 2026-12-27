@@ -1,0 +1,17 @@
+{
+  "step": "步骤",
+  "agent": "Bot：",
+  "minCap": "分钟上限",
+  "calledInThisStep": "本步骤中的实际调用",
+  "noDetailedMcpSkillCallsWereRecordedForThis": "本步骤没有记录详细的 MCP 或技能调用。契约声明不等于实际调用证据。",
+  "input": "输入",
+  "output": "输出",
+  "evidenceRecordedPerCondition": "证据：按条件记录",
+  "evidenceAttachedHere": "此处关联的证据",
+  "openFullTrace": "打开完整日志",
+  "theSameInspectorOpensFromAWorkflowOrRun": "工作流和运行记录共用同一步骤检查器。缺失的遥测数据保持未知。",
+  "noTools": "无工具",
+  "commandPassed": "命令通过",
+  "commandFailed": "命令失败",
+  "exitZero": "退出码 0"
+}

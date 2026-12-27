@@ -1,0 +1,21 @@
+{
+  "overview": {
+    "actualRuns": "actual runs",
+    "historyNeverReRuns": "history never re-runs",
+    "projects": "Projects",
+    "projectNote": "local and remote repositories",
+    "workflowNote": "reusable execution contracts",
+    "agentNote": "tools, skills and boundaries",
+    "runNote": "execution and evidence history",
+    "noRecentRuns": "No recorded runs yet. Start a run when you are ready.",
+    "startRun": "Start a run",
+    "workflow": "Workflow",
+    "chooseProject": "Choose a project",
+    "repository": "Repository",
+    "continueToTask": "Continue to task",
+    "howItWorks": "How this app behaves",
+    "noPublishing": "Nothing is pushed, merged or deployed automatically.",
+    "approvalFirst": "State-changing commands wait for your approval.",
+    "evidenceFirst": "A Pass needs evidence for every condition."
+  }
+}

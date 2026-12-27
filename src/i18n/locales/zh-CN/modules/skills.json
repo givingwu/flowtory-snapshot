@@ -1,0 +1,14 @@
+{
+  "editor": {
+    "execution": "执行方式",
+    "instructions": "指令",
+    "skillMdFileFrozenWhenPreviewed": "SKILL.md 文件 · 预览时冻结",
+    "executableCommandApprovalRequired": "可执行命令 · 需要审批",
+    "mcpTool": "MCP 工具",
+    "absoluteSkillMdPath": "SKILL.md 绝对路径",
+    "commandJsonArgumentArray": "命令 · JSON 参数数组",
+    "mcpServerId": "MCP 服务 ID",
+    "toolName": "工具名称",
+    "toolArgumentsJsonObject": "工具参数 · JSON 对象"
+  }
+}

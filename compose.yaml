@@ -1,0 +1,45 @@
+name: flowtory
+services:
+  flowtory:
+    build:
+      context: .
+      args:
+        NODE_VERSION: ${FLOWTORY_NODE_VERSION:-}
+        CODEX_VERSION: ${FLOWTORY_CODEX_VERSION:-}
+        CLAUDE_VERSION: ${FLOWTORY_CLAUDE_VERSION:-}
+    image: flowtory:${FLOWTORY_IMAGE_TAG:-local}
+    restart: unless-stopped
+    ports:
+      - "${FLOWTORY_PUBLISH_ADDRESS:-127.0.0.1}:${FLOWTORY_HTTP_PORT:-4173}:${FLOWTORY_PORT:-4173}"
+    environment:
+      FLOWTORY_PUBLIC_ORIGIN: ${FLOWTORY_PUBLIC_ORIGIN:-http://127.0.0.1:${FLOWTORY_HTTP_PORT:-4173}}
+      FLOWTORY_DATA_DIR: /data
+      FLOWTORY_AUTH_TOKEN_FILE: /data/operator-token
+      FLOWTORY_BIND_HOST: 0.0.0.0
+      FLOWTORY_PORT: "${FLOWTORY_PORT:-4173}"
+      FLOWTORY_MAX_CONCURRENT_RUNS: ${FLOWTORY_MAX_CONCURRENT_RUNS:-2}
+    volumes:
+      - data:/data
+      - runtime-home:/home/node
+      - type: bind
+        source: ${FLOWTORY_PROJECTS_DIR:-./projects}
+        target: /projects
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=512m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    pids_limit: ${FLOWTORY_PIDS_LIMIT:-256}
+    mem_limit: ${FLOWTORY_MEMORY_LIMIT:-4g}
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+volumes:
+  data:
+  runtime-home:

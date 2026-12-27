@@ -1,0 +1,374 @@
+{
+  "version": 2,
+  "flows": [
+    {
+      "id": "bugfix",
+      "name": "Bug fix with verification",
+      "version": 4,
+      "source": "team-core",
+      "description": "A method, not a prompt: each step names its agent, inputs, outputs and the evidence a run must produce. Gates stop the run wherever a human has to decide.",
+      "steps": [
+        {
+          "id": "01",
+          "name": "Read task and context",
+          "agentId": "locator",
+          "operation": "analysis",
+          "description": "Read the task and freeze acceptance conditions.",
+          "produces": "task-brief.md",
+          "inputs": ["task", "acceptance"],
+          "budget": 1,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "02",
+          "name": "Locate the bug",
+          "agentId": "locator",
+          "operation": "planning",
+          "description": "Read-only analysis with file references and risk assessment.",
+          "produces": "diagnosis.md",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 4,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "03",
+          "name": "Propose fix plan",
+          "agentId": "planner",
+          "operation": "planning",
+          "description": "Turn diagnosis into an ordered fix plan for human approval.",
+          "produces": "fix-plan.md",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 1,
+          "gate": true,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "04",
+          "name": "Implement the fix",
+          "agentId": "implementer",
+          "operation": "implementation",
+          "description": "Implement the approved fix in an isolated worktree.",
+          "produces": "diff.patch",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 4,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": false,
+          "config": {}
+        },
+        {
+          "id": "05",
+          "name": "Verify acceptance",
+          "agentId": "verifier",
+          "operation": "testgen",
+          "description": "Run approved commands, then map evidence to each condition.",
+          "produces": "command logs \u00b7 evidence map",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 6,
+          "gate": true,
+          "parallel": true,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "06",
+          "name": "Evidence check",
+          "agentId": "verifier",
+          "operation": "verification",
+          "description": "Independently check evidence against the final snapshot.",
+          "produces": "verdict.json",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 1,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "07",
+          "name": "Delivery summary",
+          "agentId": "summarizer",
+          "operation": "summary",
+          "description": "Summarize changes, evidence and limitations.",
+          "produces": "delivery.md",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 1,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        }
+      ],
+      "archived": false
+    },
+    {
+      "id": "feature",
+      "name": "Feature delivery",
+      "version": 2,
+      "source": "built-in",
+      "description": "Analyze a feature, approve the plan, implement it and verify each acceptance condition.",
+      "steps": [
+        {
+          "id": "01",
+          "name": "Read task and context",
+          "agentId": "locator",
+          "operation": "analysis",
+          "description": "Read the task and freeze acceptance conditions.",
+          "produces": "task-brief.md",
+          "inputs": ["task", "acceptance"],
+          "budget": 1,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "02",
+          "name": "Locate the bug",
+          "agentId": "locator",
+          "operation": "planning",
+          "description": "Read-only analysis with file references and risk assessment.",
+          "produces": "diagnosis.md",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 4,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "03",
+          "name": "Propose fix plan",
+          "agentId": "planner",
+          "operation": "planning",
+          "description": "Turn diagnosis into an ordered fix plan for human approval.",
+          "produces": "fix-plan.md",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 1,
+          "gate": true,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "04",
+          "name": "Implement the fix",
+          "agentId": "implementer",
+          "operation": "implementation",
+          "description": "Implement the approved fix in an isolated worktree.",
+          "produces": "diff.patch",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 4,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": false,
+          "config": {}
+        },
+        {
+          "id": "05",
+          "name": "Verify acceptance",
+          "agentId": "verifier",
+          "operation": "testgen",
+          "description": "Run approved commands, then map evidence to each condition.",
+          "produces": "command logs \u00b7 evidence map",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 6,
+          "gate": true,
+          "parallel": true,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "06",
+          "name": "Evidence check",
+          "agentId": "verifier",
+          "operation": "verification",
+          "description": "Independently check evidence against the final snapshot.",
+          "produces": "verdict.json",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 1,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        },
+        {
+          "id": "07",
+          "name": "Delivery summary",
+          "agentId": "summarizer",
+          "operation": "summary",
+          "description": "Summarize changes, evidence and limitations.",
+          "produces": "delivery.md",
+          "inputs": ["prior artifacts", "acceptance"],
+          "budget": 1,
+          "gate": false,
+          "parallel": false,
+          "conditionMapped": true,
+          "config": {}
+        }
+      ],
+      "archived": false
+    }
+  ],
+  "agents": [
+    {
+      "id": "locator",
+      "name": "locator",
+      "purpose": "Reads the repo and finds the thing. Never writes.",
+      "version": 2,
+      "tools": ["read", "search", "tests"],
+      "allowlist": [],
+      "context": "read-only \u00b7 30 files / step",
+      "timeout": 10,
+      "writes": "none",
+      "skills": [
+        {
+          "id": "9534fbe8-bbc3-431a-8692-bdeb12ce7688",
+          "name": "Read task and context",
+          "description": "Inspect the provided task and repository context"
+        },
+        {
+          "id": "e9f1851c-2267-4345-a844-3d80cca09314",
+          "name": "Locate the bug",
+          "description": "Find relevant code and cite file references"
+        }
+      ],
+      "archived": false,
+      "runtime": "codex",
+      "model": "",
+      "mcpBindings": []
+    },
+    {
+      "id": "planner",
+      "name": "planner",
+      "purpose": "Turns a diagnosis into an ordered plan.",
+      "version": 2,
+      "tools": [],
+      "allowlist": [],
+      "context": "reasoning only \u00b7 no repo",
+      "timeout": 10,
+      "writes": "none",
+      "skills": [
+        {
+          "id": "857627ba-a33c-4e21-9f3c-2c375dca9d15",
+          "name": "Propose a fix plan",
+          "description": "Explain changes, risks and rollback"
+        }
+      ],
+      "archived": false,
+      "runtime": "codex",
+      "model": "",
+      "mcpBindings": []
+    },
+    {
+      "id": "implementer",
+      "name": "implementer",
+      "purpose": "Writes the diff, inside a worktree.",
+      "version": 2,
+      "tools": ["write", "patch"],
+      "allowlist": [],
+      "context": "worktree \u00b7 no push \u00b7 no merge",
+      "timeout": 10,
+      "writes": "worktree",
+      "skills": [
+        {
+          "id": "eaf043a7-ba03-40cf-b09e-991ead467d34",
+          "name": "Implement the fix",
+          "description": "Make a scoped code change with regression tests"
+        }
+      ],
+      "archived": false,
+      "runtime": "codex",
+      "model": "",
+      "mcpBindings": []
+    },
+    {
+      "id": "verifier",
+      "name": "verifier",
+      "purpose": "Runs approved commands in an isolated context.",
+      "version": 2,
+      "tools": ["exec", "allowlist"],
+      "allowlist": ["pnpm test *", "git status"],
+      "context": "fresh checkout, isolated",
+      "timeout": 10,
+      "writes": "logs only, never the repo",
+      "skills": [
+        {
+          "id": "04d63892-039a-4c64-8049-274fa3b0f1b4",
+          "name": "Run an approved command",
+          "description": "Spawns exec inside the approved command list, streams stdout to the log"
+        },
+        {
+          "id": "2e6be43a-2ba9-468e-955c-65c8ecc57c90",
+          "name": "Read an exit code",
+          "description": "Maps 0 / non-zero to a check result, never to a business verdict"
+        },
+        {
+          "id": "7538c690-57fe-4f81-a57c-ad56a647df77",
+          "name": "Attach evidence to a condition",
+          "description": "One command can prove more than one acceptance condition"
+        },
+        {
+          "id": "e79493b7-280f-48bb-9532-8f05a900d28e",
+          "name": "Flag stale evidence",
+          "description": "Marks evidence invalid when a watched file changes"
+        }
+      ],
+      "archived": false,
+      "runtime": "codex",
+      "model": "",
+      "mcpBindings": []
+    },
+    {
+      "id": "summarizer",
+      "name": "summarizer",
+      "purpose": "Reads evidence only, writes delivery.md.",
+      "version": 2,
+      "tools": ["read evidence"],
+      "allowlist": [],
+      "context": "evidence only \u00b7 no repo access",
+      "timeout": 10,
+      "writes": "delivery.md",
+      "skills": [
+        {
+          "id": "e755032c-3317-4477-9dfd-4976beacd10f",
+          "name": "Summarize delivery",
+          "description": "Describe verified work, gaps and evidence references"
+        }
+      ],
+      "archived": false,
+      "runtime": "codex",
+      "model": "",
+      "mcpBindings": []
+    }
+  ],
+  "projects": [],
+  "profile": {
+    "name": "Local user",
+    "email": "",
+    "signedIn": true
+  },
+  "collapsed": false,
+  "theme": "dark",
+  "mcpServers": [],
+  "environments": [
+    {
+      "id": "local",
+      "name": "Local CLI",
+      "revision": 1,
+      "kind": "local",
+      "target": "Local operator CLI context",
+      "enabled": true,
+      "allowedOperations": ["remote.job", "deployment.apply", "release.apply", "observation.check"],
+      "envNames": []
+    }
+  ]
+}

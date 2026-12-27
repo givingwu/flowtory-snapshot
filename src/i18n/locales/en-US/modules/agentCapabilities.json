@@ -1,0 +1,11 @@
+{
+  "runtimeMcpCapabilities": "Runtime & MCP capabilities",
+  "runtime": "Runtime",
+  "codexCli": "Codex CLI",
+  "claudeCodeCli": "Claude Code CLI",
+  "modelOptional": "Model · optional",
+  "useLocalRuntimeDefault": "Use local runtime default",
+  "agentRepositoryAccessUsesAScopedMcpGatewayNative": "Bot repository access uses a scoped MCP gateway. Native shell access is disabled; executable skills require an explicit allowlist and approval.",
+  "allowedToolNamesCommaSeparated": "Allowed tool names · comma separated",
+  "noServers": "No MCP servers configured."
+}

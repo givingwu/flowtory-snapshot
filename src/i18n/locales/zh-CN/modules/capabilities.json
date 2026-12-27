@@ -1,0 +1,9 @@
+{
+  "removeServer": "移除服务：",
+  "discoverRealTools": "发现实际工具",
+  "readOnly": "只读",
+  "approvalRequired": "需要审批",
+  "frozenPerRun": "每次运行时冻结",
+  "enterValidJson": "请输入有效的 JSON",
+  "followTheStepInstructions": "遵循步骤指令"
+}

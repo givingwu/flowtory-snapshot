@@ -1,0 +1,7 @@
+{
+  "localProfileNoCloudAuthentication": "local profile · no cloud authentication",
+  "thisProfileStaysOnThisDeviceItRecordsThe": "This profile stays on this device. It records the local operator and does not create an external account.",
+  "name": "Name",
+  "emailOptional": "Email (optional)",
+  "saveLocalProfile": "Save local profile"
+}

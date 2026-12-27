@@ -1,0 +1,35 @@
+# ---------- Dependencies ----------
+node_modules/
+
+# ---------- Build artifacts ----------
+dist/
+*.tsbuildinfo
+
+# ---------- Environment variables (keep the example file) ----------
+.env*
+!.env.example
+
+# ---------- Runtime data & local state ----------
+# Flowtory local state dir and server data dir (SQLite storage)
+.flowtory/
+server/.flowcraft-data/
+*.sqlite*
+# Deploy/runtime generated workspaces, outputs and backups
+/projects/
+outputs/
+backups/
+# Rendered k8s manifest (./scripts/k8s.sh render > flowtory.yaml)
+flowtory.yaml
+*.log
+
+# ---------- Test & coverage ----------
+.e2e/
+coverage/
+playwright-report/
+test-results/
+
+# ---------- OS ----------
+.DS_Store
+
+# ---------- Generated ----------
+src/generated-routes.tsx

@@ -1,0 +1,12 @@
+{
+  "timeline": "Timeline",
+  "declared": "⌁ + declared",
+  "step": "STEP",
+  "duration": "{{minutes}}m {{seconds}}s",
+  "seconds": "{{seconds}}s",
+  "attemptStatus": "{{seconds}}s · {{status}}",
+  "detour": "detour",
+  "detourRecord": "detour {{number}} of {{cap}} — {{reason}} · re-entered at step {{step}}",
+  "detourCount": "{{count}} recorded detours",
+  "detourMeta": "detour {{number}} of {{cap}}"
+}

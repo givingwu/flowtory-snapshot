@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flowtory-config
+  namespace: flowtory
+data:
+  FLOWTORY_BIND_HOST: 0.0.0.0
+  FLOWTORY_PORT: "4173"
+  FLOWTORY_DATA_DIR: /data/state
+  FLOWTORY_AUTH_TOKEN_FILE: /data/state/operator-token
+  FLOWTORY_PUBLIC_ORIGIN: http://127.0.0.1:4173
+  FLOWTORY_MAX_CONCURRENT_RUNS: "2"

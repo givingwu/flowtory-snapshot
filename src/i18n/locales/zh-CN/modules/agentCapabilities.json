@@ -1,0 +1,11 @@
+{
+  "runtimeMcpCapabilities": "运行时与 MCP 能力",
+  "runtime": "运行时",
+  "codexCli": "Codex CLI",
+  "claudeCodeCli": "Claude Code CLI",
+  "modelOptional": "模型 · 可选",
+  "useLocalRuntimeDefault": "使用本地运行时默认模型",
+  "agentRepositoryAccessUsesAScopedMcpGatewayNative": "Bot 通过限定范围的 MCP 网关访问仓库。原生 Shell 已禁用，可执行技能必须有明确的允许列表和审批。",
+  "allowedToolNamesCommaSeparated": "允许的工具名称 · 逗号分隔",
+  "noServers": "未配置 MCP 服务。"
+}
